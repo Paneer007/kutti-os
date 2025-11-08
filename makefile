@@ -28,7 +28,7 @@ $(shell mkdir -p $(BUILDDIR))
 # ============================================================
 
 SHELL_SRCS   := src/user/shell.c src/user/user.c src/common.c
-KERNEL_SRCS  := src/kernel/kernel.c src/common.c
+KERNEL_SRCS  := src/kernel/kernel.c src/kernel/mem.c src/kernel/sbi.c src/kernel/virtio.c src/kernel/fs.c src/kernel/proc.c src/kernel/trap.c src/common.c
 
 SHELL_ELF    := $(BUILDDIR)/shell.elf
 SHELL_BIN    := $(BUILDDIR)/shell.bin

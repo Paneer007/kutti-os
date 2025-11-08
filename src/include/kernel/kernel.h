@@ -176,3 +176,17 @@ struct file {
         printf("PANIC: %s:%d: " fmt "\n", __FILE__, __LINE__, ##__VA_ARGS__);  \
         while (1) {}                                                           \
     } while (0)
+
+void kernel_entry(void);
+void virtio_blk_init(void);
+void fs_init(void);
+void set_initial_processes(void);
+struct virtio_virtq *virtq_init(unsigned index);
+paddr_t alloc_pages(uint32_t n);
+void read_write_disk(void *buf, unsigned sector, int is_write);
+void map_page(uint32_t *table1, uint32_t vaddr, paddr_t paddr, uint32_t flags);
+void putchar(char ch);
+long getchar(void);
+void yield();
+struct file *fs_lookup(const char *filename);
+void fs_flush(void);
