@@ -1,5 +1,5 @@
 #pragma once
-#include "common.h"
+#include "include/common.h"
 
 #define PROCS_MAX 8
 #define PROC_UNUSED   0

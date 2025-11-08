@@ -27,8 +27,8 @@ $(shell mkdir -p $(BUILDDIR))
 # Sources & Outputs
 # ============================================================
 
-SHELL_SRCS   := src/shell.c src/user.c src/common.c
-KERNEL_SRCS  := src/kernel.c src/common.c
+SHELL_SRCS   := src/user/shell.c src/user/user.c src/common.c
+KERNEL_SRCS  := src/kernel/kernel.c src/common.c
 
 SHELL_ELF    := $(BUILDDIR)/shell.elf
 SHELL_BIN    := $(BUILDDIR)/shell.bin
@@ -49,7 +49,7 @@ all: $(KERNEL_ELF) $(DISK_TAR)
 # ============================================================
 
 $(SHELL_ELF): $(SHELL_SRCS) user.ld
-	$(CC) $(CFLAGS) -Wl,-Tuser.ld -Wl,-Map=$(BUILDDIR)/shell.map \
+	$(CC) $(CFLAGS) -Isrc -Wl,-Tuser.ld -Wl,-Map=$(BUILDDIR)/shell.map \
 		-o $@ $(SHELL_SRCS)
 
 $(SHELL_BIN): $(SHELL_ELF)
@@ -67,7 +67,7 @@ $(SHELL_BIN_O): $(SHELL_BIN)
 # ============================================================
 
 $(KERNEL_ELF): $(KERNEL_SRCS) $(SHELL_BIN_O) kernel.ld
-	$(CC) $(CFLAGS) -Wl,-Tkernel.ld -Wl,-Map=$(BUILDDIR)/kernel.map \
+	$(CC) $(CFLAGS) -Isrc -Wl,-Tkernel.ld -Wl,-Map=$(BUILDDIR)/kernel.map \
 		-o $@ $(KERNEL_SRCS) $(SHELL_BIN_O)
 
 # ============================================================

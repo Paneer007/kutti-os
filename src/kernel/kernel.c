@@ -1,5 +1,5 @@
-#include "kernel.h"
-#include "common.h"
+#include "include/kernel/kernel.h"
+#include "include/common.h"
 
 extern char __kernel_base[];
 extern char __stack_top[];
