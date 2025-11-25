@@ -6,5 +6,6 @@
 *.log
 *.pcap
 *.epub
+.vscode
 disk/*
 build/*

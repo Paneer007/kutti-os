@@ -57,8 +57,10 @@ void fs_flush(void) {
 }
 
 void fs_init(void) {
-    for (unsigned sector = 0; sector < sizeof(disk) / SECTOR_SIZE; sector++)
+        printf("disk size: %d",sizeof(disk));
+    for (unsigned sector = 0; sector < sizeof(disk) / SECTOR_SIZE; sector++){
         read_write_disk(&disk[sector * SECTOR_SIZE], sector, false);
+    }
 
     unsigned off = 0;
     for (int i = 0; i < FILES_MAX; i++) {

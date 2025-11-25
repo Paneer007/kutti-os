@@ -71,8 +71,8 @@ void virtio_blk_init(void) {
 
 void read_write_disk(void *buf, unsigned sector, int is_write) {
     if (sector >= blk_capacity / SECTOR_SIZE) {
-        printf("virtio: tried to read/write sector=%d, but capacity is %d\n",
-              sector, blk_capacity / SECTOR_SIZE);
+        printf("virtio: tried to read/write sector=%d, but capacity is %d, %d %d \n",
+              sector, blk_capacity / SECTOR_SIZE, blk_capacity, SECTOR_SIZE);
         return;
     }
 
